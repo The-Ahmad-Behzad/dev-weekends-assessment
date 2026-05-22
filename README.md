@@ -1,5 +1,9 @@
 # 🌍 Country Compare Dashboard
 
+<div align="center">
+  <img src="demo.gif" alt="Country Compare Dashboard Demo" width="100%" style="border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);" />
+</div>
+
 A modern, fast, and responsive web application built for the **Dev Weekends Fellowship 2026** assessment. 
 
 It allows users to search for and compare up to 3 countries side-by-side, visualizing key demographic statistics (Population and Area) and displaying live weather conditions for their capital cities.
