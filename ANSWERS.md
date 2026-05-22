@@ -21,7 +21,7 @@ I chose **Vanilla JavaScript, HTML, and CSS served by Vite**.
 - **Vite:** I used Vite simply as a dev server. It provides instantaneous hot-module replacement and a clean path to building for production without the heavy configuration of Webpack.
 
 **What would have been a worse choice:**
-Using a heavy meta-framework like **Next.js or Nuxt** would have been a significantly worse choice for this specific task. Given that there is no backend database, no need for SEO (since the data is dynamic user comparison), and no authentication, a Server-Side Rendering (SSR) framework would introduce unnecessary architecture, slower local cold starts, and a more complex review process for the grader, violating the assessment's "keep it simple" philosophy.
+Using a heavy meta-framework like **Next.js or Nuxt** would have been a significantly worse choice for this specific task. Given that there is no backend database, no need for SEO (since the data is dynamic user comparison), and no authentication, a Server-Side Rendering (SSR) framework would introduce unnecessary architecture and slower local cold starts which is not what we want in a fast and interactive application.
 
 ---
 

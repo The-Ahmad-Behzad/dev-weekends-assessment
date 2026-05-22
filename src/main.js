@@ -195,7 +195,10 @@ function renderCards() {
     const areaPct = (area / maxArea) * 100;
     
     // Safely extract nested/object data
-    const capital = country.capital?.[0] || '<span class="missing-data">None</span>';
+    const capital = country.capital && country.capital.length > 0 
+      ? country.capital.join(', ') 
+      : '<span class="missing-data">None</span>';
+      
     const langs = country.languages ? Object.values(country.languages).join(', ') : '<span class="missing-data">None</span>';
     const currencies = country.currencies 
       ? Object.values(country.currencies).map(c => `${c.name} (${c.symbol})`).join(', ') 
