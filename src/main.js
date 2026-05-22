@@ -178,10 +178,21 @@ function renderPills() {
 function renderCards() {
   elements.cardsContainer.innerHTML = '';
   
+  // Calculate max values for visual bars
+  const maxPop = Math.max(...state.selectedCountries.map(c => c.population || 0), 1);
+  const maxArea = Math.max(...state.selectedCountries.map(c => c.area || 0), 1);
+  
   state.selectedCountries.forEach(country => {
+    const pop = country.population || 0;
+    const area = country.area || 0;
+    
     // Formatters
-    const popFormat = new Intl.NumberFormat('en-US').format(country.population || 0);
-    const areaFormat = new Intl.NumberFormat('en-US').format(country.area || 0);
+    const popFormat = new Intl.NumberFormat('en-US').format(pop);
+    const areaFormat = new Intl.NumberFormat('en-US').format(area);
+    
+    // Relative percentages for bars
+    const popPct = (pop / maxPop) * 100;
+    const areaPct = (area / maxArea) * 100;
     
     // Safely extract nested/object data
     const capital = country.capital?.[0] || '<span class="missing-data">None</span>';
@@ -206,14 +217,27 @@ function renderCards() {
           <span class="label">🏙️ Capital</span>
           <span class="value">${capital}</span>
         </div>
-        <div class="stat-item">
-          <span class="label">👥 Population</span>
-          <span class="value">${popFormat}</span>
+        
+        <div>
+          <div class="stat-item">
+            <span class="label">👥 Population</span>
+            <span class="value">${popFormat}</span>
+          </div>
+          <div class="stat-bar-container">
+            <div class="stat-bar" style="width: 0%" data-width="${popPct}%"></div>
+          </div>
         </div>
-        <div class="stat-item">
-          <span class="label">📏 Area (km²)</span>
-          <span class="value">${areaFormat}</span>
+        
+        <div>
+          <div class="stat-item">
+            <span class="label">📏 Area (km²)</span>
+            <span class="value">${areaFormat}</span>
+          </div>
+          <div class="stat-bar-container">
+            <div class="stat-bar" style="width: 0%" data-width="${areaPct}%"></div>
+          </div>
         </div>
+        
         <div class="stat-item">
           <span class="label">🗣️ Languages</span>
           <span class="value">${langs}</span>
@@ -230,6 +254,13 @@ function renderCards() {
     `;
     
     elements.cardsContainer.appendChild(card);
+    
+    // Animate bars after a short delay for a nice effect
+    setTimeout(() => {
+      card.querySelectorAll('.stat-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }, 50);
     
     // Fetch and render weather independently to prevent blocking UI
     loadWeather(country);
