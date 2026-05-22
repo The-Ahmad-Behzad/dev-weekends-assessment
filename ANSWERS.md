@@ -29,7 +29,7 @@ Using a heavy meta-framework like **Next.js or Nuxt** would have been a signific
 
 **Edge Case:** Variations in Capital Cities (Missing Capitals & Multiple Capitals)
 **File:** `src/main.js`
-**Line:** ~198 (Displaying Capitals) and ~233 (Weather Fetching)
+**Line:** ~198 (Displaying Capitals), ~221 (Weather Fetching), ~277 (Weather Fetching)
 
 **Explanation:** 
 Handling capitals from the REST Countries API presents two distinct edge cases that break naive implementations:
@@ -47,6 +47,9 @@ I used an AI companion (Claude/Gemini) primarily for brainstorming, architecture
 - **Implementation Strategy:** I asked the AI for the cleanest way to implement retries for the fetch API. 
   - *Prompt:* "Write a robust fetch wrapper in vanilla JS that handles timeouts and retries."
   - *Modification:* I modified the AI's output to specifically exclude retrying on `404 Not Found` status codes. The AI initially retried all failed statuses, but a 404 from REST Countries just means the user typed a non-existent country, so retrying is a waste of bandwidth and slows down the UX. I added a fast-fail for 404s in `src/api.js`.
+- **Edge Case Identification:** I caught an oversight where the application only displayed the first capital city for a country.
+  - *Prompt:* "for the edge case, does this application also handle countries with multiple capital cities like south africa, bolivia and netherlands? if not can we do it?"
+  - *Modification:* The AI originally just grabbed `country.capital?.[0]`. After I pointed out the edge case, I guided the AI to replace this with a `join(', ')` operation so all administrative capitals are correctly displayed in the UI, and updated the documentation to reflect this specific edge case handling.
 
 ---
 
