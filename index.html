@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Country Compare | Dev Weekends</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <div class="container">
+          <h1>🌍 Country Compare</h1>
+          <p class="subtitle">Select up to 3 countries to compare demographics and live weather.</p>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Search Section -->
+        <section class="search-section">
+          <div class="search-container">
+            <input 
+              type="text" 
+              id="country-search" 
+              placeholder="Search for a country (e.g., Japan, Brazil)..."
+              autocomplete="off"
+            />
+            <div id="search-spinner" class="spinner hidden"></div>
+            <ul id="search-results" class="search-results hidden"></ul>
+          </div>
+          <div id="selected-countries-pills" class="pills-container">
+            <!-- Selected country pills will go here -->
+          </div>
+        </section>
+
+        <!-- Messages/Errors -->
+        <div id="message-container" class="message-container"></div>
+
+        <!-- Comparison Cards -->
+        <section id="comparison-board" class="comparison-board">
+          <div id="empty-state" class="empty-state">
+            <p>Search and select countries to begin comparison.</p>
+          </div>
+          <div id="cards-container" class="cards-container hidden">
+            <!-- Cards will be injected here -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <p>Built for Dev Weekends Fellowship 2026</p>
+          <p class="small">Powered by REST Countries & Open-Meteo APIs</p>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
