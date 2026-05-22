@@ -41,8 +41,9 @@ Handling capitals from the REST Countries API presents two distinct edge cases t
 
 ## 4. AI usage
 
-I used an AI companion (Claude/Gemini) primarily for brainstorming, architecture validation, and edge-case discovery. 
+I used an AI companion (Claude/Gemini) primarily for consulting and co-working on the following parts: Brainstorming, implementation strategy, stack choice, and edge-case discovery. 
 
+- **Prompt Engineering:** Prior to starting the project, I used ChatGPT's prompt engineer to iteratively refine my initial prompt. This ensured my prompt was well-structured, laid out strict constraints (e.g., "Do NOT prematurely lock me into a stack"), and maximized the quality and practicality of the AI's output during the actual development process.
 - **Brainstorming:** I asked the AI to propose 5 project ideas using keyless public APIs. *Output accepted:* The Country Comparison concept using REST Countries + Open-Meteo.
 - **Implementation Strategy:** I asked the AI for the cleanest way to implement retries for the fetch API. 
   - *Prompt:* "Write a robust fetch wrapper in vanilla JS that handles timeouts and retries."
