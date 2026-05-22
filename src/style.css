@@ -322,6 +322,61 @@ input[type="text"]::placeholder {
   font-style: italic;
 }
 
+/* Weather Widget */
+.weather-container {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-color);
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-loading, .weather-error, .weather-no-data {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-error {
+  color: var(--warning);
+}
+
+.weather-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  animation: scaleIn var(--transition-fast);
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weather-icon {
+  font-size: 2rem;
+}
+
+.weather-temp {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
 /* Footer */
 .footer {
   margin-top: auto;

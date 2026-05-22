@@ -1,5 +1,5 @@
 import './style.css';
-import { searchCountries } from './api.js';
+import { searchCountries, fetchWeather } from './api.js';
 
 // Application State
 const state = {
@@ -45,6 +45,20 @@ function showMessage(msg, isError = false) {
       elements.messageContainer.textContent = '';
     }
   }, 5000);
+}
+
+function getWeatherEmoji(code) {
+  // WMO Weather interpretation codes (https://open-meteo.com/en/docs)
+  if (code === 0) return '☀️'; // Clear
+  if (code === 1 || code === 2 || code === 3) return '⛅'; // Partly cloudy
+  if (code >= 45 && code <= 48) return '🌫️'; // Fog
+  if (code >= 51 && code <= 57) return '🌧️'; // Drizzle
+  if (code >= 61 && code <= 67) return '☔'; // Rain
+  if (code >= 71 && code <= 77) return '❄️'; // Snow
+  if (code >= 80 && code <= 82) return '🌦️'; // Rain showers
+  if (code >= 85 && code <= 86) return '🌨️'; // Snow showers
+  if (code >= 95 && code <= 99) return '⛈️'; // Thunderstorm
+  return '☁️'; // Default
 }
 
 // --- Search & Autocomplete ---
@@ -216,7 +230,43 @@ function renderCards() {
     `;
     
     elements.cardsContainer.appendChild(card);
+    
+    // Fetch and render weather independently to prevent blocking UI
+    loadWeather(country);
   });
+}
+
+async function loadWeather(country) {
+  const weatherContainer = document.getElementById(`weather-${country.cca3}`);
+  if (!weatherContainer) return;
+  
+  const latlng = country.capitalInfo?.latlng;
+  if (!latlng || latlng.length < 2) {
+    weatherContainer.innerHTML = `<div class="weather-no-data">Weather unavailable (No coordinates)</div>`;
+    return;
+  }
+  
+  weatherContainer.innerHTML = `<div class="weather-loading"><div class="spinner" style="position:relative; right:auto; transform:none;"></div> Loading weather...</div>`;
+  
+  try {
+    const weather = await fetchWeather(latlng[0], latlng[1]);
+    const emoji = getWeatherEmoji(weather.weathercode);
+    
+    weatherContainer.innerHTML = `
+      <div class="weather-info">
+        <div class="weather-main">
+          <span class="weather-icon">${emoji}</span>
+          <span class="weather-temp">${weather.temperature}°C</span>
+        </div>
+        <div class="weather-details">
+          <span>Wind: ${weather.windspeed} km/h</span>
+          <span>Capital live data</span>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    weatherContainer.innerHTML = `<div class="weather-error">⚠️ ${error.message}</div>`;
+  }
 }
 
 // --- Initialization ---

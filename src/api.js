@@ -50,7 +50,7 @@ export async function searchCountries(query) {
   
   const encodedQuery = encodeURIComponent(query.trim());
   // Using ?fields= to minimize data transfer - a good performance practice
-  const url = `https://restcountries.com/v3.1/name/${encodedQuery}?fields=name,cca3,flags,capital,population,area,region,languages,currencies,timezones,borders`;
+  const url = `https://restcountries.com/v3.1/name/${encodedQuery}?fields=name,cca3,flags,capital,capitalInfo,population,area,region,languages,currencies,timezones,borders`;
   
   try {
     const data = await fetchWithRetry(url, {}, 1, 6000);
@@ -61,5 +61,25 @@ export async function searchCountries(query) {
     }
     console.error('Error fetching countries:', error);
     throw error;
+  }
+}
+
+/**
+ * Fetches current weather for a given latitude and longitude using Open-Meteo.
+ * Requires no API key and is completely free for non-commercial use.
+ */
+export async function fetchWeather(lat, lon) {
+  if (lat == null || lon == null) {
+    throw new Error('Coordinates are required for weather data.');
+  }
+  
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+  
+  try {
+    const data = await fetchWithRetry(url, {}, 2, 4000);
+    return data.current_weather;
+  } catch (error) {
+    console.error('Error fetching weather:', error);
+    throw new Error('Weather data currently unavailable.');
   }
 }
