@@ -136,7 +136,7 @@ function updateUI() {
   } else {
     elements.emptyState.classList.add('hidden');
     elements.cardsContainer.classList.remove('hidden');
-    // TODO: renderCards();
+    renderCards();
   }
 }
 
@@ -158,6 +158,64 @@ function renderPills() {
     });
     
     elements.pillsContainer.appendChild(pill);
+  });
+}
+
+function renderCards() {
+  elements.cardsContainer.innerHTML = '';
+  
+  state.selectedCountries.forEach(country => {
+    // Formatters
+    const popFormat = new Intl.NumberFormat('en-US').format(country.population || 0);
+    const areaFormat = new Intl.NumberFormat('en-US').format(country.area || 0);
+    
+    // Safely extract nested/object data
+    const capital = country.capital?.[0] || '<span class="missing-data">None</span>';
+    const langs = country.languages ? Object.values(country.languages).join(', ') : '<span class="missing-data">None</span>';
+    const currencies = country.currencies 
+      ? Object.values(country.currencies).map(c => `${c.name} (${c.symbol})`).join(', ') 
+      : '<span class="missing-data">None</span>';
+      
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <img src="${country.flags.svg}" alt="${country.name.common} flag">
+        <div>
+          <h2>${country.name.common}</h2>
+          <div class="region">${country.region || 'Unknown Region'}</div>
+        </div>
+      </div>
+      
+      <div class="stat-group">
+        <div class="stat-item">
+          <span class="label">🏙️ Capital</span>
+          <span class="value">${capital}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">👥 Population</span>
+          <span class="value">${popFormat}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">📏 Area (km²)</span>
+          <span class="value">${areaFormat}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">🗣️ Languages</span>
+          <span class="value">${langs}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">💰 Currency</span>
+          <span class="value">${currencies}</span>
+        </div>
+        <!-- Weather Container (Phase 4) -->
+        <div class="weather-container" id="weather-${country.cca3}">
+          <!-- Weather will be injected here -->
+        </div>
+      </div>
+    `;
+    
+    elements.cardsContainer.appendChild(card);
   });
 }
 
