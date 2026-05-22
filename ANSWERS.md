@@ -27,21 +27,15 @@ Using a heavy meta-framework like **Next.js or Nuxt** would have been a signific
 
 ## 3. One real edge case
 
-**Edge Case:** A country has no capital city, or the geocoding data for the capital is missing, causing the Open-Meteo weather API call to fail if not handled.
+**Edge Case:** Variations in Capital Cities (Missing Capitals & Multiple Capitals)
 **File:** `src/main.js`
-**Line:** ~225 (inside `loadWeather(country)` function)
+**Line:** ~198 (Displaying Capitals) and ~233 (Weather Fetching)
 
 **Explanation:** 
-Not all territories returned by the REST Countries API have a capital (e.g., Bouvet Island or Macau), or sometimes the `capitalInfo.latlng` array is missing.
-I handle this by first checking if `latlng` exists and has at least two elements before ever attempting the fetch. 
-```javascript
-const latlng = country.capitalInfo?.latlng;
-if (!latlng || latlng.length < 2) {
-  weatherContainer.innerHTML = `<div class="weather-no-data">Weather unavailable (No coordinates)</div>`;
-  return;
-}
-```
-**Without this handling:** The application would attempt to call `fetchWeather(undefined, undefined)`, resulting in a malformed API request to Open-Meteo, which would throw an unhandled promise rejection, break the async flow, and potentially leave the weather widget in an infinite "Loading..." state or crash the rendering of subsequent cards.
+Handling capitals from the REST Countries API presents two distinct edge cases that break naive implementations:
+
+1. **Multiple Capitals:** Countries like South Africa have multiple capitals (Pretoria, Bloemfontein, Cape Town), so the API returns an array of strings. Instead of naively grabbing the first index `[0]`, I check if the array exists and safely join them (`country.capital.join(', ')`) so all are displayed gracefully in the UI.
+2. **Missing Capitals:** Territories like Bouvet Island have *no* capital, meaning `capitalInfo.latlng` is missing. Without handling, this would result in an API call to `fetchWeather(undefined, undefined)`, which crashes the promise chain. I explicitly check if `latlng` exists and has 2 coordinates before fetching; otherwise, I render a safe fallback message without breaking the async flow.
 
 ---
 
